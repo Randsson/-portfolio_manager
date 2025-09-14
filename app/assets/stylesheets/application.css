@@ -163,3 +163,21 @@
 .mb-6 {
   margin-bottom: 4rem !important;
 }
+
+/* Sticky footer layout */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+}
