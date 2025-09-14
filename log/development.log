@@ -565,3 +565,563 @@ Processing by UsersController#show as HTML
 Completed 200 OK in 19ms (Views: 10.6ms | ActiveRecord: 0.4ms (7 queries, 0 cached) | GC: 0.8ms)
 
 
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:29:38 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mProject Load (0.5ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4) /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" LIMIT 4 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:124
+  Rendered home/index.html.erb within layouts/application (Duration: 45.1ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 1.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 57.0ms | GC: 0.0ms)
+Completed 200 OK in 91ms (Views: 55.0ms | ActiveRecord: 4.7ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/signup" for 127.0.0.1 at 2025-09-14 14:29:41 -0300
+Processing by UsersController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering users/new.html.erb within layouts/application
+  Rendered users/new.html.erb within layouts/application (Duration: 5.5ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 8.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Migrating to RemoveAvatarFromUsers (20250914173139)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mPRAGMA foreign_keys /*application='PortfolioManager'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "ausers" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "bio" text, "avatar" varchar, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "tindex_ausers_on_email" ON "ausers" ("email") /*application='PortfolioManager'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "ausers" ("id","name","email","bio","avatar","password_digest","created_at","updated_at")
+                     SELECT "id","name","email","bio","avatar","password_digest","created_at","updated_at" FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mDROP TABLE "users" /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "bio" text, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='PortfolioManager'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "users" ("id","name","email","bio","password_digest","created_at","updated_at")
+                     SELECT "id","name","email","bio","password_digest","created_at","updated_at" FROM "ausers" /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "ausers" /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='PortfolioManager'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914173139') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (6.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (1.1ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (10.9ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (0.5ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (1.3ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (2.1ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (0.5ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 6 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (4.9ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 7 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (0.5ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 8 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (0.5ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 9 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Destroy (1.7ms)[0m  [1m[31mDELETE FROM "experiences" WHERE "experiences"."id" = 10 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.5ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.7ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.6ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.7ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 6 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 7 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 8 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.4ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 9 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.6ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 10 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 11 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 12 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.6ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 13 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.7ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 14 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Destroy (0.5ms)[0m  [1m[31mDELETE FROM "projects" WHERE "projects"."id" = 15 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.1ms)[0m  [1m[34mSELECT "skills".* FROM "skills" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.6ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (6.8ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (1.7ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 6 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 7 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 8 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 9 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 10 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 11 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.9ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 12 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 13 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 14 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 15 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 16 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (4.3ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 17 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 18 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 19 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.9ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 20 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 21 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 22 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.6ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 23 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 24 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 25 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 26 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 27 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.5ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 28 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 29 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Destroy (0.4ms)[0m  [1m[31mDELETE FROM "skills" WHERE "skills"."id" = 30 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.2ms)[0m  [1m[34mSELECT "skills".* FROM "skills" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.0ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.9ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Migrating to CreateActiveStorageTables (20250914173841)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE TABLE "active_storage_blobs" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "key" varchar NOT NULL, "filename" varchar NOT NULL, "content_type" varchar, "metadata" text, "service_name" varchar NOT NULL, "byte_size" bigint NOT NULL, "checksum" varchar, "created_at" datetime(6) NOT NULL) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_blobs_on_key" ON "active_storage_blobs" ("key") /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "record_type" varchar NOT NULL, "record_id" bigint NOT NULL, "blob_id" bigint NOT NULL, "created_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_c3b3935057"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "blob_id" bigint NOT NULL, "variation_digest" varchar NOT NULL, CONSTRAINT "fk_rails_993965df05"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914173841') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (6.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.5ms)[0m  [1m[34mSELECT "skills".* FROM "skills" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.3ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Load (0.3ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 1 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Destroy (0.2ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 1 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (6.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.8ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.0ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.0ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 2 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 2 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.6ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.0ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.0ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 3 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 3 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.6ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.1ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.0ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 4 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 4 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.5ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.0ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.0ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 5 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Destroy (0.0ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 5 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'ana.silva@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "password_digest", "created_at", "updated_at") VALUES ('Ana Silva', 'ana.silva@email.com', 'Desenvolvedora Full Stack apaixonada por Ruby on Rails e React. Especialista em criar aplicações web modernas e escaláveis.', '$2a$12$QAIKfE4KJJv5wGWTDqmEE.6.Mku8ue2O3SW99V.Gk1VcUkPSNFW6y', '2025-09-14 17:38:49.775823', '2025-09-14 17:38:49.775823') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'carlos.santos@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "password_digest", "created_at", "updated_at") VALUES ('Carlos Santos', 'carlos.santos@email.com', 'Desenvolvedor Frontend com foco em JavaScript, TypeScript e frameworks modernos. Amante de UX/UI design.', '$2a$12$yded6YA.zUr/Sn7bZpb6E.O4CBXjm8XBLyFqu7Wti/z1opkRKOQr.', '2025-09-14 17:38:49.958391', '2025-09-14 17:38:49.958391') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'maria.oliveira@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "password_digest", "created_at", "updated_at") VALUES ('Maria Oliveira', 'maria.oliveira@email.com', 'Desenvolvedora Mobile especializada em React Native e Flutter. Criando apps que fazem a diferença na vida das pessoas.', '$2a$12$U08F/R.MDup5DOrOfjU.WeaM7fAkR5VtTf/kR3Kiv6AIsdjxF6uc.', '2025-09-14 17:38:50.134733', '2025-09-14 17:38:50.134733') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'joao.costa@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "password_digest", "created_at", "updated_at") VALUES ('João Costa', 'joao.costa@email.com', 'Desenvolvedor Backend com expertise em Node.js, Python e arquiteturas de microserviços. Focado em performance e escalabilidade.', '$2a$12$r08q4T21l0lXoUY1URMvwO6XNEbhwbfLM85y1cypYM/5oGYY.0Dom', '2025-09-14 17:38:50.316520', '2025-09-14 17:38:50.316520') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'fernanda.lima@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "password_digest", "created_at", "updated_at") VALUES ('Fernanda Lima', 'fernanda.lima@email.com', 'Desenvolvedora DevOps e Cloud Engineer. Especialista em AWS, Docker, Kubernetes e automação de processos de CI/CD.', '$2a$12$.MdRFDze5fZp0ZesM.V1qe2YcfZwxqxFszVGIVFO22Gx/jqRpMM8m', '2025-09-14 17:38:50.493046', '2025-09-14 17:38:50.493046') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Blob Load (0.1ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" INNER JOIN "active_storage_attachments" ON "active_storage_blobs"."id" = "active_storage_attachments"."blob_id" WHERE "active_storage_attachments"."record_id" = 6 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Load (0.6ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" INNER JOIN "active_storage_attachments" ON "active_storage_blobs"."id" = "active_storage_attachments"."blob_id" WHERE "active_storage_attachments"."record_id" = 7 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_blobs" ("key", "filename", "content_type", "metadata", "service_name", "byte_size", "checksum", "created_at") VALUES ('hwuf680c9382sde57w4wk6hkax23', 'carlos.jpg', 'image/jpeg', '{"identified":true}', 'local', 17647, 'DLQHmPQkARTA7/7GEzgoxA==', '2025-09-14 17:38:50.566583') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_attachments" ("name", "record_type", "record_id", "blob_id", "created_at") VALUES ('avatar', 'User', 7, 1, '2025-09-14 17:38:50.571026') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.572579' WHERE "users"."id" = 7 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[36m  Disk Storage (0.2ms) [0m[32mUploaded file to key: hwuf680c9382sde57w4wk6hkax23 (checksum: DLQHmPQkARTA7/7GEzgoxA==)[0m
+[ActiveJob] Enqueued ActiveStorage::AnalyzeJob (Job ID: a4544fc5-719b-4078-a2cd-ba7186406136) to Async(default) with arguments: #<GlobalID:0x00007864fc235dc8 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/1>>
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Load (0.7ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" INNER JOIN "active_storage_attachments" ON "active_storage_blobs"."id" = "active_storage_attachments"."blob_id" WHERE "active_storage_attachments"."record_id" = 8 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_blobs" ("key", "filename", "content_type", "metadata", "service_name", "byte_size", "checksum", "created_at") VALUES ('hc8bx5tlly6y2ty2ln9uck5mttye', 'maria.jpg', 'image/jpeg', '{"identified":true}', 'local', 17981, 'Qu2pp/Ozm7R3DbaeJpPG2w==', '2025-09-14 17:38:50.603841') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_attachments" ("name", "record_type", "record_id", "blob_id", "created_at") VALUES ('avatar', 'User', 8, 2, '2025-09-14 17:38:50.605594') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.607288' WHERE "users"."id" = 8 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[36m  Disk Storage (0.3ms) [0m[32mUploaded file to key: hc8bx5tlly6y2ty2ln9uck5mttye (checksum: Qu2pp/Ozm7R3DbaeJpPG2w==)[0m
+[ActiveJob] Enqueued ActiveStorage::AnalyzeJob (Job ID: de5afb7f-c78b-453e-869b-c2c7db39719f) to Async(default) with arguments: #<GlobalID:0x00007864fa934c70 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/2>>
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Load (0.6ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" INNER JOIN "active_storage_attachments" ON "active_storage_blobs"."id" = "active_storage_attachments"."blob_id" WHERE "active_storage_attachments"."record_id" = 9 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_blobs" ("key", "filename", "content_type", "metadata", "service_name", "byte_size", "checksum", "created_at") VALUES ('3h3s389frtjdfwzf26s5ab2tkpla', 'joao.jpg', 'image/jpeg', '{"identified":true}', 'local', 12934, 'iV1RcrSyXjSHTtiXVNw5Lg==', '2025-09-14 17:38:50.629614') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_attachments" ("name", "record_type", "record_id", "blob_id", "created_at") VALUES ('avatar', 'User', 9, 3, '2025-09-14 17:38:50.631052') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.632413' WHERE "users"."id" = 9 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[36m  Disk Storage (0.7ms) [0m[32mUploaded file to key: 3h3s389frtjdfwzf26s5ab2tkpla (checksum: iV1RcrSyXjSHTtiXVNw5Lg==)[0m
+[ActiveJob] Enqueued ActiveStorage::AnalyzeJob (Job ID: 426cee19-cd5d-47a8-bd77-1724e03ae3ce) to Async(default) with arguments: #<GlobalID:0x00007864fc0f5378 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/3>>
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Load (0.8ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" INNER JOIN "active_storage_attachments" ON "active_storage_blobs"."id" = "active_storage_attachments"."blob_id" WHERE "active_storage_attachments"."record_id" = 10 AND "active_storage_attachments"."record_type" = 'User' AND "active_storage_attachments"."name" = 'avatar' LIMIT 1 /*application='PortfolioManager'*/[0m
+  ↳ app/models/user.rb:24:in `avatar_content_type'
+  [1m[36mActiveStorage::Blob Create (0.1ms)[0m  [1m[32mINSERT INTO "active_storage_blobs" ("key", "filename", "content_type", "metadata", "service_name", "byte_size", "checksum", "created_at") VALUES ('sadailhxub8ye1ok20lktql7eoxl', 'fernanda.jpg', 'image/jpeg', '{"identified":true}', 'local', 21717, 'r7x/rkQSn5ftDTOzqTkI/A==', '2025-09-14 17:38:50.645598') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mActiveStorage::Attachment Create (0.0ms)[0m  [1m[32mINSERT INTO "active_storage_attachments" ("name", "record_type", "record_id", "blob_id", "created_at") VALUES ('avatar', 'User', 10, 4, '2025-09-14 17:38:50.647066') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.650034' WHERE "users"."id" = 10 /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[36m  Disk Storage (0.5ms) [0m[32mUploaded file to key: sadailhxub8ye1ok20lktql7eoxl (checksum: r7x/rkQSn5ftDTOzqTkI/A==)[0m
+[ActiveJob] Enqueued ActiveStorage::AnalyzeJob (Job ID: de4f8a0a-8677-49a1-950e-6cad9ff963a2) to Async(default) with arguments: #<GlobalID:0x00007864fbc3afe0 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/4>>
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.9ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Ruby on Rails', 5, 6, '2025-09-14 17:38:50.661886', '2025-09-14 17:38:50.661886') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (2.2ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React', 4, 6, '2025-09-14 17:38:50.668326', '2025-09-14 17:38:50.668326') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (4.0ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 5, 6, '2025-09-14 17:38:50.679082', '2025-09-14 17:38:50.679082') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (2.2ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('PostgreSQL', 4, 6, '2025-09-14 17:38:50.689514', '2025-09-14 17:38:50.689514') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (3.2ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 3, 6, '2025-09-14 17:38:50.697194', '2025-09-14 17:38:50.697194') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Git', 5, 6, '2025-09-14 17:38:50.707389', '2025-09-14 17:38:50.707389') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.1ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 5, 7, '2025-09-14 17:38:50.709476', '2025-09-14 17:38:50.709476') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('TypeScript', 5, 7, '2025-09-14 17:38:50.712935', '2025-09-14 17:38:50.712935') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React', 5, 7, '2025-09-14 17:38:50.715955', '2025-09-14 17:38:50.715955') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Vue.js', 4, 7, '2025-09-14 17:38:50.719433', '2025-09-14 17:38:50.719433') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.0ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('CSS/SCSS', 5, 7, '2025-09-14 17:38:50.721349', '2025-09-14 17:38:50.721349') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Figma', 4, 7, '2025-09-14 17:38:50.723784', '2025-09-14 17:38:50.723784') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React Native', 5, 8, '2025-09-14 17:38:50.726310', '2025-09-14 17:38:50.726310') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Flutter', 4, 8, '2025-09-14 17:38:50.730306', '2025-09-14 17:38:50.730306') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Dart', 4, 8, '2025-09-14 17:38:50.734105', '2025-09-14 17:38:50.734105') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 4, 8, '2025-09-14 17:38:50.737332', '2025-09-14 17:38:50.737332') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Firebase', 3, 8, '2025-09-14 17:38:50.744799', '2025-09-14 17:38:50.744799') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('App Store', 4, 8, '2025-09-14 17:38:50.750019', '2025-09-14 17:38:50.750019') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Node.js', 5, 9, '2025-09-14 17:38:50.752196', '2025-09-14 17:38:50.752196') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Python', 4, 9, '2025-09-14 17:38:50.754636', '2025-09-14 17:38:50.754636') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('MongoDB', 4, 9, '2025-09-14 17:38:50.756480', '2025-09-14 17:38:50.756480') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Redis', 3, 9, '2025-09-14 17:38:50.758535', '2025-09-14 17:38:50.758535') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('AWS', 4, 9, '2025-09-14 17:38:50.760691', '2025-09-14 17:38:50.760691') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 5, 9, '2025-09-14 17:38:50.762546', '2025-09-14 17:38:50.762546') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('AWS', 5, 10, '2025-09-14 17:38:50.764843', '2025-09-14 17:38:50.764843') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 5, 10, '2025-09-14 17:38:50.766762', '2025-09-14 17:38:50.766762') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Kubernetes', 4, 10, '2025-09-14 17:38:50.768606', '2025-09-14 17:38:50.768606') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Terraform', 4, 10, '2025-09-14 17:38:50.773339', '2025-09-14 17:38:50.773339') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Jenkins', 3, 10, '2025-09-14 17:38:50.781557', '2025-09-14 17:38:50.781557') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (4.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Linux', 5, 10, '2025-09-14 17:38:50.784188', '2025-09-14 17:38:50.784188') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mActiveStorage::Blob Load (0.9ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = 1 LIMIT 1 /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136] Performing ActiveStorage::AnalyzeJob (Job ID: a4544fc5-719b-4078-a2cd-ba7186406136) from Async(default) enqueued at 2025-09-14T17:38:50.594393898Z with arguments: #<GlobalID:0x00007864fc1b9d90 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/1>>
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (2.1ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('TechCorp Solutions', 'Desenvolvedora Full Stack Sênior', '2022-03-01', NULL, 'Lidero o desenvolvimento de aplicações web complexas usando Ruby on Rails e React. Responsável por arquitetar soluções escaláveis e mentorar desenvolvedores júnior.', 1, 6, '2025-09-14 17:38:50.804035', '2025-09-14 17:38:50.804035') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.9ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('StartupXYZ', 'Desenvolvedora Full Stack', '2020-06-01', '2022-02-28', 'Desenvolvi e mantive aplicações web do zero, trabalhando com equipe ágil e implementando boas práticas de desenvolvimento.', 0, 6, '2025-09-14 17:38:50.811997', '2025-09-14 17:38:50.811997') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.7ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('DesignTech Agency', 'Desenvolvedor Frontend Sênior', '2021-09-01', NULL, 'Especialista em criar interfaces de usuário modernas e responsivas. Trabalho com React, TypeScript e colaboro diretamente com designers para implementar designs pixel-perfect.', 1, 7, '2025-09-14 17:38:50.814587', '2025-09-14 17:38:50.814587') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.7ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('WebStudio Pro', 'Desenvolvedor Frontend', '2019-01-01', '2021-08-31', 'Desenvolvi sites e aplicações web para diversos clientes, sempre focando na experiência do usuário e performance.', 0, 7, '2025-09-14 17:38:50.818390', '2025-09-14 17:38:50.818390') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('MobileFirst Inc', 'Desenvolvedora Mobile Sênior', '2021-04-01', NULL, 'Lidero o desenvolvimento de aplicativos móveis nativos e híbridos. Especialista em React Native e Flutter, com foco em performance e UX mobile.', 1, 8, '2025-09-14 17:38:50.820229', '2025-09-14 17:38:50.820229') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('AppCraft', 'Desenvolvedora Mobile', '2019-08-01', '2021-03-31', 'Desenvolvi aplicativos móveis para iOS e Android, trabalhando com equipes multidisciplinares e seguindo metodologias ágeis.', 0, 8, '2025-09-14 17:38:50.822171', '2025-09-14 17:38:50.822171') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.7ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('CloudScale Systems', 'Arquiteto de Software Sênior', '2020-01-01', NULL, 'Arquiteto soluções de backend escaláveis usando Node.js e Python. Responsável por definir arquiteturas de microserviços e otimizar performance de APIs.', 1, 9, '2025-09-14 17:38:50.825953', '2025-09-14 17:38:50.825953') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('DataFlow Corp', 'Desenvolvedor Backend', '2018-03-01', '2019-12-31', 'Desenvolvi APIs RESTful e integrações com bancos de dados. Trabalhei com Node.js, MongoDB e implementei sistemas de cache com Redis.', 0, 9, '2025-09-14 17:38:50.827884', '2025-09-14 17:38:50.827884') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.8ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('CloudOps Solutions', 'DevOps Engineer Sênior', '2021-01-01', NULL, 'Lidero a implementação de pipelines de CI/CD e infraestrutura como código. Especialista em AWS, Docker e Kubernetes, garantindo alta disponibilidade e escalabilidade.', 1, 10, '2025-09-14 17:38:50.829628', '2025-09-14 17:38:50.829628') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('TechInfra Ltd', 'DevOps Engineer', '2019-06-01', '2020-12-31', 'Implementei e mantive infraestrutura cloud, automatizei processos de deploy e monitorei performance de aplicações em produção.', 0, 10, '2025-09-14 17:38:50.832075', '2025-09-14 17:38:50.832075') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136] Skipping image analysis because the ruby-vips gem isn't installed
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mActiveStorage::Blob Update (8.5ms)[0m  [1m[33mUPDATE "active_storage_blobs" SET "metadata" = '{"identified":true,"analyzed":true}' WHERE "active_storage_blobs"."id" = 1 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."blob_id" = 1 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 7 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.857577' WHERE "users"."id" = 7 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [a4544fc5-719b-4078-a2cd-ba7186406136] Performed ActiveStorage::AnalyzeJob (Job ID: a4544fc5-719b-4078-a2cd-ba7186406136) from Async(default) in 86.79ms
+  [1m[36mTRANSACTION (16.2ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (17.9ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('E-commerce Platform', 'Plataforma completa de e-commerce desenvolvida com Ruby on Rails e React. Inclui sistema de pagamentos, gestão de estoque, painel administrativo e API RESTful. Implementei funcionalidades como carrinho de compras, sistema de avaliações e relatórios de vendas.', 'Ruby on Rails, React, PostgreSQL, Redis, Stripe API, Docker', 'https://github.com/ana-silva/ecommerce-platform', 'https://ecommerce-demo.herokuapp.com', 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop', 6, '2025-09-14 17:38:50.843747', '2025-09-14 17:38:50.843747') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Task Management App', 'Aplicação web para gerenciamento de tarefas com funcionalidades avançadas como drag-and-drop, filtros, categorias e colaboração em tempo real. Desenvolvida com Rails API e React frontend.', 'Ruby on Rails, React, WebSocket, PostgreSQL, Tailwind CSS', 'https://github.com/ana-silva/task-manager', 'https://taskmanager-demo.netlify.app', 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop', 6, '2025-09-14 17:38:50.864716', '2025-09-14 17:38:50.864716') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (2.4ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Blog Platform', 'Sistema de blog completo com editor WYSIWYG, sistema de comentários, categorias e tags. Inclui funcionalidades de SEO, cache e otimização de imagens.', 'Ruby on Rails, JavaScript, PostgreSQL, Active Storage, Cloudinary', 'https://github.com/ana-silva/blog-platform', 'https://blog-demo.herokuapp.com', 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop', 6, '2025-09-14 17:38:50.866773', '2025-09-14 17:38:50.866773') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Weather Dashboard', 'Dashboard interativo de previsão do tempo com visualizações em tempo real, mapas interativos e alertas personalizados. Desenvolvido com React e integração com APIs meteorológicas.', 'React, TypeScript, Chart.js, OpenWeather API, Mapbox, Styled Components', 'https://github.com/carlos-santos/weather-dashboard', 'https://weather-dashboard-demo.vercel.app', 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=400&h=300&fit=crop', 7, '2025-09-14 17:38:50.873195', '2025-09-14 17:38:50.873195') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Portfolio Website', 'Website portfólio responsivo e moderno com animações CSS, modo escuro e otimização para SEO. Inclui seções de projetos, habilidades e contato com formulário funcional.', 'React, TypeScript, Framer Motion, Styled Components, Netlify Forms', 'https://github.com/carlos-santos/portfolio-website', 'https://carlos-santos-portfolio.netlify.app', 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=300&fit=crop', 7, '2025-09-14 17:38:50.875255', '2025-09-14 17:38:50.875255') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('E-commerce Frontend', 'Interface frontend moderna para e-commerce com carrinho de compras, filtros avançados, busca em tempo real e checkout responsivo. Desenvolvido com Vue.js e integração com API REST.', 'Vue.js, JavaScript, Vuex, Axios, Bootstrap, Stripe Elements', 'https://github.com/carlos-santos/ecommerce-frontend', 'https://ecommerce-frontend-demo.netlify.app', 'https://images.unsplash.com/photo-1556742111-a301076d9d18?w=400&h=300&fit=crop', 7, '2025-09-14 17:38:50.877103', '2025-09-14 17:38:50.877103') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Fitness Tracker App', 'Aplicativo móvel para acompanhamento de exercícios e dieta com funcionalidades como tracking de calorias, planos de treino personalizados e sincronização com dispositivos wearables.', 'React Native, Redux, Firebase, Chart.js, AsyncStorage', 'https://github.com/maria-oliveira/fitness-tracker', 'https://play.google.com/store/apps/details?id=com.fitness.tracker', 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop', 8, '2025-09-14 17:38:50.879246', '2025-09-14 17:38:50.879246') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Food Delivery App', 'Aplicativo de delivery de comida com geolocalização, pagamentos integrados, sistema de avaliações e tracking de pedidos em tempo real. Disponível para iOS e Android.', 'Flutter, Dart, Firebase, Google Maps API, Stripe, Push Notifications', 'https://github.com/maria-oliveira/food-delivery-app', 'https://apps.apple.com/app/food-delivery-demo/id123456789', 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop', 8, '2025-09-14 17:38:50.881118', '2025-09-14 17:38:50.881118') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.9ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Social Media App', 'Rede social móvel com funcionalidades de posts, stories, chat em tempo real e sistema de notificações push. Desenvolvido com React Native e backend Node.js.', 'React Native, Node.js, Socket.io, MongoDB, AWS S3, Push Notifications', 'https://github.com/maria-oliveira/social-media-app', 'https://play.google.com/store/apps/details?id=com.social.media', 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=400&h=300&fit=crop', 8, '2025-09-14 17:38:50.882841', '2025-09-14 17:38:50.882841') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('API Gateway Service', 'Gateway de API escalável desenvolvido em Node.js com funcionalidades de rate limiting, autenticação JWT, logging distribuído e load balancing. Suporta milhares de requisições por segundo.', 'Node.js, Express, Redis, Docker, Kubernetes, Prometheus, Grafana', 'https://github.com/joao-costa/api-gateway', 'https://api-gateway-demo.herokuapp.com/docs', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', 9, '2025-09-14 17:38:50.884837', '2025-09-14 17:38:50.884837') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Real-time Chat System', 'Sistema de chat em tempo real com salas privadas, grupos, compartilhamento de arquivos e notificações. Desenvolvido com WebSockets e arquitetura de microserviços.', 'Node.js, Socket.io, MongoDB, Redis, Docker, Nginx, JWT', 'https://github.com/joao-costa/realtime-chat', 'https://chat-demo.herokuapp.com', 'https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=400&h=300&fit=crop', 9, '2025-09-14 17:38:50.886619', '2025-09-14 17:38:50.886619') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Data Analytics Platform', 'Plataforma de análise de dados com dashboards interativos, processamento de big data e machine learning. Inclui ETL pipelines e visualizações em tempo real.', 'Python, FastAPI, Pandas, NumPy, PostgreSQL, Apache Kafka, Docker', 'https://github.com/joao-costa/data-analytics-platform', 'https://analytics-demo.herokuapp.com', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop', 9, '2025-09-14 17:38:50.888306', '2025-09-14 17:38:50.888306') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Kubernetes Cluster Setup', 'Infraestrutura completa de Kubernetes com autoscaling, monitoring e CI/CD pipelines. Inclui configuração de ingress, secrets management e backup automatizado.', 'Kubernetes, Docker, Helm, Prometheus, Grafana, Jenkins, AWS EKS', 'https://github.com/fernanda-lima/k8s-cluster-setup', 'https://k8s-demo.aws.amazon.com', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', 10, '2025-09-14 17:38:50.889783', '2025-09-14 17:38:50.889783') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (2.7ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Infrastructure as Code', 'Repositório de infraestrutura como código usando Terraform para provisionamento automatizado de recursos AWS. Inclui módulos reutilizáveis e documentação completa.', 'Terraform, AWS, CloudFormation, Ansible, GitLab CI, Terragrunt', 'https://github.com/fernanda-lima/terraform-aws-infrastructure', 'https://infrastructure-docs.netlify.app', 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop', 10, '2025-09-14 17:38:50.891477', '2025-09-14 17:38:50.891477') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Monitoring Dashboard', 'Dashboard de monitoramento completo com métricas de aplicações, infraestrutura e logs. Inclui alertas automáticos e visualizações customizáveis.', 'Grafana, Prometheus, ELK Stack, Docker, AWS CloudWatch, Slack Integration', 'https://github.com/fernanda-lima/monitoring-dashboard', 'https://monitoring-demo.grafana.net', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop', 10, '2025-09-14 17:38:50.895371', '2025-09-14 17:38:50.895371') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mActiveStorage::Blob Load (0.0ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = 2 LIMIT 1 /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f] Performing ActiveStorage::AnalyzeJob (Job ID: de5afb7f-c78b-453e-869b-c2c7db39719f) from Async(default) enqueued at 2025-09-14T17:38:50.611900165Z with arguments: #<GlobalID:0x00007864fc71e7b8 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/2>>
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f] Skipping image analysis because the ruby-vips gem isn't installed
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mActiveStorage::Blob Update (0.7ms)[0m  [1m[33mUPDATE "active_storage_blobs" SET "metadata" = '{"identified":true,"analyzed":true}' WHERE "active_storage_blobs"."id" = 2 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."blob_id" = 2 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 8 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.910139' WHERE "users"."id" = 8 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [de5afb7f-c78b-453e-869b-c2c7db39719f] Performed ActiveStorage::AnalyzeJob (Job ID: de5afb7f-c78b-453e-869b-c2c7db39719f) from Async(default) in 45.31ms
+  [1m[36mUser Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "skills" /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mActiveStorage::Blob Load (0.0ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = 3 LIMIT 1 /*application='PortfolioManager'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce] Performing ActiveStorage::AnalyzeJob (Job ID: 426cee19-cd5d-47a8-bd77-1724e03ae3ce) from Async(default) enqueued at 2025-09-14T17:38:50.637029315Z with arguments: #<GlobalID:0x00007864fbac8a90 @uri=#<URI::GID gid://portfolio-manager/ActiveStorage::Blob/3>>
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce] Skipping image analysis because the ruby-vips gem isn't installed
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mActiveStorage::Blob Update (0.7ms)[0m  [1m[33mUPDATE "active_storage_blobs" SET "metadata" = '{"identified":true,"analyzed":true}' WHERE "active_storage_blobs"."id" = 3 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mActiveStorage::Attachment Load (0.1ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."blob_id" = 3 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 9 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mUser Update (0.0ms)[0m  [1m[33mUPDATE "users" SET "updated_at" = '2025-09-14 17:38:50.927026' WHERE "users"."id" = 9 /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce]   [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager',job='ActiveStorage%3A%3AAnalyzeJob'*/[0m
+[ActiveJob] [ActiveStorage::AnalyzeJob] [426cee19-cd5d-47a8-bd77-1724e03ae3ce] Performed ActiveStorage::AnalyzeJob (Job ID: 426cee19-cd5d-47a8-bd77-1724e03ae3ce) from Async(default) in 11.7ms
+  [1m[36mExperience Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mProject Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "projects" /*application='PortfolioManager'*/[0m

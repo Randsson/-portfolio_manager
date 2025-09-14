@@ -20,41 +20,57 @@ users = [
     name: "Ana Silva",
     email: "ana.silva@email.com",
     password: "123456",
-    bio: "Desenvolvedora Full Stack apaixonada por Ruby on Rails e React. Especialista em criar aplicações web modernas e escaláveis.",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face"
+    bio: "Desenvolvedora Full Stack apaixonada por Ruby on Rails e React. Especialista em criar aplicações web modernas e escaláveis."
   },
   {
     name: "Carlos Santos",
     email: "carlos.santos@email.com",
     password: "123456",
-    bio: "Desenvolvedor Frontend com foco em JavaScript, TypeScript e frameworks modernos. Amante de UX/UI design.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+    bio: "Desenvolvedor Frontend com foco em JavaScript, TypeScript e frameworks modernos. Amante de UX/UI design."
   },
   {
     name: "Maria Oliveira",
     email: "maria.oliveira@email.com",
     password: "123456",
-    bio: "Desenvolvedora Mobile especializada em React Native e Flutter. Criando apps que fazem a diferença na vida das pessoas.",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face"
+    bio: "Desenvolvedora Mobile especializada em React Native e Flutter. Criando apps que fazem a diferença na vida das pessoas."
   },
   {
     name: "João Costa",
     email: "joao.costa@email.com",
     password: "123456",
-    bio: "Desenvolvedor Backend com expertise em Node.js, Python e arquiteturas de microserviços. Focado em performance e escalabilidade.",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+    bio: "Desenvolvedor Backend com expertise em Node.js, Python e arquiteturas de microserviços. Focado em performance e escalabilidade."
   },
   {
     name: "Fernanda Lima",
     email: "fernanda.lima@email.com",
     password: "123456",
-    bio: "Desenvolvedora DevOps e Cloud Engineer. Especialista em AWS, Docker, Kubernetes e automação de processos de CI/CD.",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face"
+    bio: "Desenvolvedora DevOps e Cloud Engineer. Especialista em AWS, Docker, Kubernetes e automação de processos de CI/CD."
   }
 ]
 
 created_users = users.map do |user_data|
   User.create!(user_data)
+end
+
+# Anexar avatares aos usuários
+puts "📸 Anexando avatares..."
+
+avatar_files = {
+  created_users[0] => "public/avatars/ana.jpg",
+  created_users[1] => "public/avatars/carlos.jpg", 
+  created_users[2] => "public/avatars/maria.jpg",
+  created_users[3] => "public/avatars/joao.jpg",
+  created_users[4] => "public/avatars/fernanda.jpg"
+}
+
+avatar_files.each do |user, file_path|
+  if File.exist?(file_path)
+    user.avatar.attach(
+      io: File.open(file_path),
+      filename: File.basename(file_path),
+      content_type: 'image/jpeg'
+    )
+  end
 end
 
 puts "✅ #{created_users.count} usuários criados"

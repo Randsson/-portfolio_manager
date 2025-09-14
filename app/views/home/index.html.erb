@@ -125,8 +125,8 @@
         <div class="col-md-6 col-lg-3">
           <div class="card text-center">
             <div class="card-body">
-              <% if user.avatar.present? %>
-                <img src="<%= user.avatar %>" class="rounded-circle mb-3" width="80" height="80" alt="<%= user.name %>">
+              <% if user.avatar.attached? %>
+                <%= image_tag user.avatar, class: "rounded-circle mb-3", width: "80", height: "80", alt: user.name, style: "object-fit: cover;" %>
               <% else %>
                 <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
                   <i class="fas fa-user fa-2x text-white"></i>
