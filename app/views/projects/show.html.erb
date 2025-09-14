@@ -1,0 +1,122 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card">
+        <% if @project.image.present? %>
+          <img src="<%= @project.image %>" class="card-img-top" alt="<%= @project.title %>" style="height: 400px; object-fit: cover;">
+        <% else %>
+          <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 400px;">
+            <i class="fas fa-code fa-5x text-white"></i>
+          </div>
+        <% end %>
+        
+        <div class="card-body">
+          <h1 class="card-title"><%= @project.title %></h1>
+          
+          <div class="d-flex align-items-center mb-3">
+            <small class="text-muted me-3">por <%= link_to @project.user.name, @project.user, class: "text-decoration-none" %></small>
+            <small class="text-muted"><%= @project.created_at.strftime("%d/%m/%Y") %></small>
+          </div>
+          
+          <div class="mb-4">
+            <h5>Descrição</h5>
+            <p class="card-text"><%= simple_format(@project.description) %></p>
+          </div>
+          
+          <% if @project.technologies.present? %>
+            <div class="mb-4">
+              <h5>Tecnologias Utilizadas</h5>
+              <div class="d-flex flex-wrap gap-2">
+                <% @project.technologies.split(',').each do |tech| %>
+                  <span class="badge bg-primary fs-6"><%= tech.strip %></span>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+          
+          <div class="d-flex gap-3">
+            <% if @project.github_url.present? %>
+              <a href="<%= @project.github_url %>" target="_blank" class="btn btn-outline-secondary">
+                <i class="fab fa-github me-2"></i>Ver no GitHub
+              </a>
+            <% end %>
+            <% if @project.live_url.present? %>
+              <a href="<%= @project.live_url %>" target="_blank" class="btn btn-success">
+                <i class="fas fa-external-link-alt me-2"></i>Ver Projeto
+              </a>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Informações do Projeto</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <strong>Autor:</strong><br>
+            <%= link_to @project.user.name, @project.user, class: "text-decoration-none" %>
+          </div>
+          
+          <div class="mb-3">
+            <strong>Criado em:</strong><br>
+            <%= @project.created_at.strftime("%d/%m/%Y às %H:%M") %>
+          </div>
+          
+          <% if @project.updated_at != @project.created_at %>
+            <div class="mb-3">
+              <strong>Atualizado em:</strong><br>
+              <%= @project.updated_at.strftime("%d/%m/%Y às %H:%M") %>
+            </div>
+          <% end %>
+          
+          <% if current_user == @project.user %>
+            <hr>
+            <div class="d-grid gap-2">
+              <%= link_to "Editar Projeto", edit_project_path(@project), class: "btn btn-outline-primary" %>
+              <%= link_to "Excluir Projeto", @project, method: :delete, 
+                          class: "btn btn-outline-danger", 
+                          data: { confirm: "Tem certeza que deseja excluir este projeto?" } %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="card mt-4">
+        <div class="card-header">
+          <h5 class="mb-0">Outros Projetos do Autor</h5>
+        </div>
+        <div class="card-body">
+          <% other_projects = @project.user.projects.where.not(id: @project.id).limit(3) %>
+          <% if other_projects.any? %>
+            <% other_projects.each do |project| %>
+              <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 me-3">
+                  <% if project.image.present? %>
+                    <img src="<%= project.image %>" class="rounded" width="50" height="50" alt="<%= project.title %>" style="object-fit: cover;">
+                  <% else %>
+                    <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                      <i class="fas fa-code text-white"></i>
+                    </div>
+                  <% end %>
+                </div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-1"><%= link_to project.title, project, class: "text-decoration-none" %></h6>
+                  <small class="text-muted"><%= truncate(project.description, length: 60) %></small>
+                </div>
+              </div>
+            <% end %>
+            <div class="text-center">
+              <%= link_to "Ver Todos os Projetos", user_path(@project.user), class: "btn btn-outline-primary btn-sm" %>
+            </div>
+          <% else %>
+            <p class="text-muted text-center">Nenhum outro projeto encontrado.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

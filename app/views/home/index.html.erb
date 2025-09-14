@@ -1,0 +1,147 @@
+<div class="hero-section bg-primary text-white py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Gerencie seu Portfólio Profissional</h1>
+        <p class="lead mb-4">Crie, organize e compartilhe seus projetos de forma eficaz. Uma plataforma completa para desenvolvedores que desejam destacar seu trabalho.</p>
+        <% unless logged_in? %>
+          <%= link_to "Começar Agora", signup_path, class: "btn btn-light btn-lg me-3" %>
+          <%= link_to "Ver Projetos", projects_path, class: "btn btn-outline-light btn-lg" %>
+        <% else %>
+          <%= link_to "Meu Portfólio", current_user, class: "btn btn-light btn-lg me-3" %>
+          <%= link_to "Novo Projeto", new_project_path, class: "btn btn-outline-light btn-lg" %>
+        <% end %>
+      </div>
+      <div class="col-lg-6 text-center">
+        <i class="fas fa-laptop-code display-1 opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="text-center mb-5">Recursos Principais</h2>
+    </div>
+  </div>
+  
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <i class="fas fa-project-diagram fa-3x text-primary mb-3"></i>
+          <h5 class="card-title">Gerenciamento de Projetos</h5>
+          <p class="card-text">Organize seus projetos com descrições detalhadas, tecnologias utilizadas e links para repositórios.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+          <h5 class="card-title">Acompanhamento de Habilidades</h5>
+          <p class="card-text">Monitore seu progresso em diferentes tecnologias e linguagens de programação.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <i class="fas fa-briefcase fa-3x text-warning mb-3"></i>
+          <h5 class="card-title">Histórico Profissional</h5>
+          <p class="card-text">Mantenha um registro completo de suas experiências profissionais e conquistas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% if @projects.any? %>
+  <div class="bg-light py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h2 class="text-center mb-5">Projetos Recentes</h2>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <% @projects.each do |project| %>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <% if project.image.present? %>
+                <img src="<%= project.image %>" class="card-img-top" alt="<%= project.title %>" style="height: 200px; object-fit: cover;">
+              <% else %>
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                  <i class="fas fa-code fa-3x text-white"></i>
+                </div>
+              <% end %>
+              
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><%= project.title %></h5>
+                <p class="card-text flex-grow-1"><%= truncate(project.description, length: 100) %></p>
+                <div class="mb-2">
+                  <small class="text-muted">por <%= project.user.name %></small>
+                </div>
+                <div class="d-flex gap-2">
+                  <%= link_to "Ver Detalhes", project, class: "btn btn-primary btn-sm" %>
+                  <% if project.github_url.present? %>
+                    <a href="<%= project.github_url %>" target="_blank" class="btn btn-outline-secondary btn-sm">
+                      <i class="fab fa-github"></i>
+                    </a>
+                  <% end %>
+                  <% if project.live_url.present? %>
+                    <a href="<%= project.live_url %>" target="_blank" class="btn btn-outline-success btn-sm">
+                      <i class="fas fa-external-link-alt"></i>
+                    </a>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      
+      <div class="text-center mt-4">
+        <%= link_to "Ver Todos os Projetos", projects_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% if @users.any? %>
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="text-center mb-5">Desenvolvedores na Plataforma</h2>
+      </div>
+    </div>
+    
+    <div class="row g-4">
+      <% @users.each do |user| %>
+        <div class="col-md-6 col-lg-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <% if user.avatar.present? %>
+                <img src="<%= user.avatar %>" class="rounded-circle mb-3" width="80" height="80" alt="<%= user.name %>">
+              <% else %>
+                <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                  <i class="fas fa-user fa-2x text-white"></i>
+                </div>
+              <% end %>
+              
+              <h6 class="card-title"><%= user.name %></h6>
+              <% if user.bio.present? %>
+                <p class="card-text small text-muted"><%= truncate(user.bio, length: 80) %></p>
+              <% end %>
+              <%= link_to "Ver Portfólio", user, class: "btn btn-outline-primary btn-sm" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

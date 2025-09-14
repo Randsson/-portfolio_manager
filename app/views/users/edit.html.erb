@@ -1,0 +1,79 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="mb-0">Editar Perfil</h2>
+          <p class="text-muted mb-0">Atualize suas informações pessoais</p>
+        </div>
+        <div class="card-body">
+          <%= form_with model: @user, local: true, class: "needs-validation", novalidate: true do |form| %>
+            <% if @user.errors.any? %>
+              <div class="alert alert-danger">
+                <h6>Por favor, corrija os seguintes erros:</h6>
+                <ul class="mb-0">
+                  <% @user.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row">
+              <div class="col-md-8">
+                <div class="mb-3">
+                  <%= form.label :name, "Nome Completo", class: "form-label" %>
+                  <%= form.text_field :name, class: "form-control", required: true %>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <%= form.label :email, "Email", class: "form-label" %>
+                  <%= form.email_field :email, class: "form-control", required: true, readonly: true %>
+                  <div class="form-text">Email não pode ser alterado</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :bio, "Biografia", class: "form-label" %>
+              <%= form.text_area :bio, class: "form-control", rows: 4, 
+                                placeholder: "Conte um pouco sobre você, suas experiências e interesses..." %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :avatar, "URL do Avatar", class: "form-label" %>
+              <%= form.url_field :avatar, class: "form-control", 
+                                placeholder: "https://exemplo.com/avatar.jpg" %>
+              <div class="form-text">URL de uma imagem para seu perfil</div>
+            </div>
+
+            <hr class="my-4">
+            <h5>Alterar Senha</h5>
+            <p class="text-muted">Deixe em branco se não quiser alterar a senha</p>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <%= form.label :password, "Nova Senha", class: "form-label" %>
+                  <%= form.password_field :password, class: "form-control", minlength: 6 %>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <%= form.label :password_confirmation, "Confirmar Nova Senha", class: "form-label" %>
+                  <%= form.password_field :password_confirmation, class: "form-control", minlength: 6 %>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <%= form.submit "Atualizar Perfil", class: "btn btn-primary" %>
+              <%= link_to "Cancelar", @user, class: "btn btn-outline-secondary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
