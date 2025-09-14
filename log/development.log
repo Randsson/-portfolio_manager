@@ -1,0 +1,567 @@
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-09-14 17:02:11.497182', '2025-09-14 17:02:11.497185') RETURNING "key" /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Migrating to CreateUsers (20250914170147)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "bio" text, "avatar" varchar, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914170147') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+Migrating to CreateProjects (20250914170150)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "projects" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "description" text, "technologies" text, "github_url" varchar, "live_url" varchar, "image" varchar, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_b872a6760a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='PortfolioManager'*/[0m
+  [1m[35m (1.9ms)[0m  [1m[35mCREATE INDEX "index_projects_on_user_id" ON "projects" ("user_id") /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.5ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914170150') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+Migrating to CreateSkills (20250914170152)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "skills" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "level" integer, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ee47b87d76"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_skills_on_user_id" ON "skills" ("user_id") /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914170152') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+Migrating to CreateExperiences (20250914170154)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE TABLE "experiences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "company" varchar, "position" varchar, "start_date" date, "end_date" date, "description" text, "current" boolean, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_2d0e25b521"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='PortfolioManager'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_experiences_on_user_id" ON "experiences" ("user_id") /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250914170154') RETURNING "version" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:08:19 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Processing by HomeController#index as */*
+Completed 500 Internal Server Error in 43ms (ActiveRecord: 0.9ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:2:in `<class:User>'
+app/models/user.rb:1:in `<main>'
+app/controllers/home_controller.rb:4:in `index'
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:08:53 -0300
+Processing by HomeController#index as */*
+Completed 500 Internal Server Error in 13ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:2:in `<class:User>'
+app/models/user.rb:1:in `<main>'
+app/controllers/home_controller.rb:4:in `index'
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:09:34 -0300
+Processing by HomeController#index as */*
+Completed 500 Internal Server Error in 8ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:2:in `<class:User>'
+app/models/user.rb:1:in `<main>'
+app/controllers/home_controller.rb:4:in `index'
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:09:53 -0300
+Processing by HomeController#index as */*
+Completed 500 Internal Server Error in 5ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:2:in `<class:User>'
+app/models/user.rb:1:in `<main>'
+app/controllers/home_controller.rb:4:in `index'
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:13:46 -0300
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  Rendered home/index.html.erb within layouts/application (Duration: 10.9ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.5ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 17.3ms | GC: 0.0ms)
+Completed 200 OK in 72ms (Views: 19.8ms | ActiveRecord: 1.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/assets/application-d10311db.css" for 127.0.0.1 at 2025-09-14 14:13:47 -0300
+Started GET "/signup" for 127.0.0.1 at 2025-09-14 14:13:55 -0300
+Processing by UsersController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering users/new.html.erb within layouts/application
+  Rendered users/new.html.erb within layouts/application (Duration: 16.6ms | GC: 0.3ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.0ms | GC: 0.3ms)
+Completed 200 OK in 54ms (Views: 21.1ms | ActiveRecord: 4.0ms (0 queries, 0 cached) | GC: 11.6ms)
+
+
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:14:52 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mUser Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  Rendered home/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.3ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.8ms | GC: 0.3ms)
+Completed 200 OK in 14ms (Views: 7.2ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.3ms)
+
+
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Load (0.2ms)[0m  [1m[34mSELECT "skills".* FROM "skills" /*application='PortfolioManager'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (3.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'ana.silva@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "avatar", "password_digest", "created_at", "updated_at") VALUES ('Ana Silva', 'ana.silva@email.com', 'Desenvolvedora Full Stack apaixonada por Ruby on Rails e React. Especialista em criar aplicações web modernas e escaláveis.', 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face', '$2a$12$2KqSYBMleYkogW14sVqv0.diqHG/8bQKJTUfd8j6HwOfMk0sMwk0q', '2025-09-14 17:19:22.961761', '2025-09-14 17:19:22.961761') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'carlos.santos@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "avatar", "password_digest", "created_at", "updated_at") VALUES ('Carlos Santos', 'carlos.santos@email.com', 'Desenvolvedor Frontend com foco em JavaScript, TypeScript e frameworks modernos. Amante de UX/UI design.', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face', '$2a$12$Csq4Ecmy1/CpmYcKjecqSusoC9lxLjCzEJ9o2a62BfAUkBWsRn1q6', '2025-09-14 17:19:23.152378', '2025-09-14 17:19:23.152378') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'maria.oliveira@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "avatar", "password_digest", "created_at", "updated_at") VALUES ('Maria Oliveira', 'maria.oliveira@email.com', 'Desenvolvedora Mobile especializada em React Native e Flutter. Criando apps que fazem a diferença na vida das pessoas.', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face', '$2a$12$Cik8rqSqRdU968H9Rk/ghuwckFF3nktCLfhiWnKYXU0wcSoFF756i', '2025-09-14 17:19:23.346101', '2025-09-14 17:19:23.346101') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'joao.costa@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "avatar", "password_digest", "created_at", "updated_at") VALUES ('João Costa', 'joao.costa@email.com', 'Desenvolvedor Backend com expertise em Node.js, Python e arquiteturas de microserviços. Focado em performance e escalabilidade.', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face', '$2a$12$vo.w5nmP4hfqwO.sXhfVReJvIgNXt8tFI7kcGDuQKgnjmZZ3IPJwa', '2025-09-14 17:19:23.538084', '2025-09-14 17:19:23.538084') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = 'fernanda.lima@email.com' LIMIT 1 /*application='PortfolioManager'*/[0m
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("name", "email", "bio", "avatar", "password_digest", "created_at", "updated_at") VALUES ('Fernanda Lima', 'fernanda.lima@email.com', 'Desenvolvedora DevOps e Cloud Engineer. Especialista em AWS, Docker, Kubernetes e automação de processos de CI/CD.', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face', '$2a$12$DDzYSo4PkZyP6.RmpKipU.t/CZ0hAOriUQw887rRWuUaK9PgJPcEK', '2025-09-14 17:19:23.726444', '2025-09-14 17:19:23.726444') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.9ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Ruby on Rails', 5, 1, '2025-09-14 17:19:23.755433', '2025-09-14 17:19:23.755433') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React', 4, 1, '2025-09-14 17:19:23.761319', '2025-09-14 17:19:23.761319') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.9ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 5, 1, '2025-09-14 17:19:23.774563', '2025-09-14 17:19:23.774563') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.7ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('PostgreSQL', 4, 1, '2025-09-14 17:19:23.778279', '2025-09-14 17:19:23.778279') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.2ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 3, 1, '2025-09-14 17:19:23.780603', '2025-09-14 17:19:23.780603') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Git', 5, 1, '2025-09-14 17:19:23.783762', '2025-09-14 17:19:23.783762') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 5, 2, '2025-09-14 17:19:23.786396', '2025-09-14 17:19:23.786396') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('TypeScript', 5, 2, '2025-09-14 17:19:23.788832', '2025-09-14 17:19:23.788832') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React', 5, 2, '2025-09-14 17:19:23.792003', '2025-09-14 17:19:23.792003') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.9ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Vue.js', 4, 2, '2025-09-14 17:19:23.793835', '2025-09-14 17:19:23.793835') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('CSS/SCSS', 5, 2, '2025-09-14 17:19:23.799399', '2025-09-14 17:19:23.799399') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Figma', 4, 2, '2025-09-14 17:19:23.801228', '2025-09-14 17:19:23.801228') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('React Native', 5, 3, '2025-09-14 17:19:23.804959', '2025-09-14 17:19:23.804959') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Flutter', 4, 3, '2025-09-14 17:19:23.807714', '2025-09-14 17:19:23.807714') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Dart', 4, 3, '2025-09-14 17:19:23.818785', '2025-09-14 17:19:23.818785') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.6ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('JavaScript', 4, 3, '2025-09-14 17:19:23.820950', '2025-09-14 17:19:23.820950') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.1ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Firebase', 3, 3, '2025-09-14 17:19:23.822490', '2025-09-14 17:19:23.822490') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('App Store', 4, 3, '2025-09-14 17:19:23.824586', '2025-09-14 17:19:23.824586') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Node.js', 5, 4, '2025-09-14 17:19:23.826020', '2025-09-14 17:19:23.826020') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (1.0ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Python', 4, 4, '2025-09-14 17:19:23.828004', '2025-09-14 17:19:23.828004') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('MongoDB', 4, 4, '2025-09-14 17:19:23.830886', '2025-09-14 17:19:23.830886') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Redis', 3, 4, '2025-09-14 17:19:23.832535', '2025-09-14 17:19:23.832535') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('AWS', 4, 4, '2025-09-14 17:19:23.835249', '2025-09-14 17:19:23.835249') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 5, 4, '2025-09-14 17:19:23.836861', '2025-09-14 17:19:23.836861') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (2.0ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('AWS', 5, 5, '2025-09-14 17:19:23.844803', '2025-09-14 17:19:23.844803') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Docker', 5, 5, '2025-09-14 17:19:23.852236', '2025-09-14 17:19:23.852236') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.8ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Kubernetes', 4, 5, '2025-09-14 17:19:23.859823', '2025-09-14 17:19:23.859823') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Terraform', 4, 5, '2025-09-14 17:19:23.861617', '2025-09-14 17:19:23.861617') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Jenkins', 3, 5, '2025-09-14 17:19:23.863044', '2025-09-14 17:19:23.863044') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Create (0.5ms)[0m  [1m[32mINSERT INTO "skills" ("name", "level", "user_id", "created_at", "updated_at") VALUES ('Linux', 5, 5, '2025-09-14 17:19:23.870764', '2025-09-14 17:19:23.870764') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('TechCorp Solutions', 'Desenvolvedora Full Stack Sênior', '2022-03-01', NULL, 'Lidero o desenvolvimento de aplicações web complexas usando Ruby on Rails e React. Responsável por arquitetar soluções escaláveis e mentorar desenvolvedores júnior.', 1, 1, '2025-09-14 17:19:23.889990', '2025-09-14 17:19:23.889990') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('StartupXYZ', 'Desenvolvedora Full Stack', '2020-06-01', '2022-02-28', 'Desenvolvi e mantive aplicações web do zero, trabalhando com equipe ágil e implementando boas práticas de desenvolvimento.', 0, 1, '2025-09-14 17:19:23.896430', '2025-09-14 17:19:23.896430') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.5ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('DesignTech Agency', 'Desenvolvedor Frontend Sênior', '2021-09-01', NULL, 'Especialista em criar interfaces de usuário modernas e responsivas. Trabalho com React, TypeScript e colaboro diretamente com designers para implementar designs pixel-perfect.', 1, 2, '2025-09-14 17:19:23.898306', '2025-09-14 17:19:23.898306') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (1.1ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('WebStudio Pro', 'Desenvolvedor Frontend', '2019-01-01', '2021-08-31', 'Desenvolvi sites e aplicações web para diversos clientes, sempre focando na experiência do usuário e performance.', 0, 2, '2025-09-14 17:19:23.899813', '2025-09-14 17:19:23.899813') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('MobileFirst Inc', 'Desenvolvedora Mobile Sênior', '2021-04-01', NULL, 'Lidero o desenvolvimento de aplicativos móveis nativos e híbridos. Especialista em React Native e Flutter, com foco em performance e UX mobile.', 1, 3, '2025-09-14 17:19:23.901953', '2025-09-14 17:19:23.901953') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.5ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('AppCraft', 'Desenvolvedora Mobile', '2019-08-01', '2021-03-31', 'Desenvolvi aplicativos móveis para iOS e Android, trabalhando com equipes multidisciplinares e seguindo metodologias ágeis.', 0, 3, '2025-09-14 17:19:23.903468', '2025-09-14 17:19:23.903468') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('CloudScale Systems', 'Arquiteto de Software Sênior', '2020-01-01', NULL, 'Arquiteto soluções de backend escaláveis usando Node.js e Python. Responsável por definir arquiteturas de microserviços e otimizar performance de APIs.', 1, 4, '2025-09-14 17:19:23.905409', '2025-09-14 17:19:23.905409') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (4.4ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('DataFlow Corp', 'Desenvolvedor Backend', '2018-03-01', '2019-12-31', 'Desenvolvi APIs RESTful e integrações com bancos de dados. Trabalhei com Node.js, MongoDB e implementei sistemas de cache com Redis.', 0, 4, '2025-09-14 17:19:23.906907', '2025-09-14 17:19:23.906907') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('CloudOps Solutions', 'DevOps Engineer Sênior', '2021-01-01', NULL, 'Lidero a implementação de pipelines de CI/CD e infraestrutura como código. Especialista em AWS, Docker e Kubernetes, garantindo alta disponibilidade e escalabilidade.', 1, 5, '2025-09-14 17:19:23.912477', '2025-09-14 17:19:23.912477') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Create (0.6ms)[0m  [1m[32mINSERT INTO "experiences" ("company", "position", "start_date", "end_date", "description", "current", "user_id", "created_at", "updated_at") VALUES ('TechInfra Ltd', 'DevOps Engineer', '2019-06-01', '2020-12-31', 'Implementei e mantive infraestrutura cloud, automatizei processos de deploy e monitorei performance de aplicações em produção.', 0, 5, '2025-09-14 17:19:23.914044', '2025-09-14 17:19:23.914044') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('E-commerce Platform', 'Plataforma completa de e-commerce desenvolvida com Ruby on Rails e React. Inclui sistema de pagamentos, gestão de estoque, painel administrativo e API RESTful. Implementei funcionalidades como carrinho de compras, sistema de avaliações e relatórios de vendas.', 'Ruby on Rails, React, PostgreSQL, Redis, Stripe API, Docker', 'https://github.com/ana-silva/ecommerce-platform', 'https://ecommerce-demo.herokuapp.com', 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop', 1, '2025-09-14 17:19:23.929485', '2025-09-14 17:19:23.929485') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Task Management App', 'Aplicação web para gerenciamento de tarefas com funcionalidades avançadas como drag-and-drop, filtros, categorias e colaboração em tempo real. Desenvolvida com Rails API e React frontend.', 'Ruby on Rails, React, WebSocket, PostgreSQL, Tailwind CSS', 'https://github.com/ana-silva/task-manager', 'https://taskmanager-demo.netlify.app', 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop', 1, '2025-09-14 17:19:23.933976', '2025-09-14 17:19:23.933976') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Blog Platform', 'Sistema de blog completo com editor WYSIWYG, sistema de comentários, categorias e tags. Inclui funcionalidades de SEO, cache e otimização de imagens.', 'Ruby on Rails, JavaScript, PostgreSQL, Active Storage, Cloudinary', 'https://github.com/ana-silva/blog-platform', 'https://blog-demo.herokuapp.com', 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop', 1, '2025-09-14 17:19:23.935495', '2025-09-14 17:19:23.935495') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Weather Dashboard', 'Dashboard interativo de previsão do tempo com visualizações em tempo real, mapas interativos e alertas personalizados. Desenvolvido com React e integração com APIs meteorológicas.', 'React, TypeScript, Chart.js, OpenWeather API, Mapbox, Styled Components', 'https://github.com/carlos-santos/weather-dashboard', 'https://weather-dashboard-demo.vercel.app', 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=400&h=300&fit=crop', 2, '2025-09-14 17:19:23.937470', '2025-09-14 17:19:23.937470') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Portfolio Website', 'Website portfólio responsivo e moderno com animações CSS, modo escuro e otimização para SEO. Inclui seções de projetos, habilidades e contato com formulário funcional.', 'React, TypeScript, Framer Motion, Styled Components, Netlify Forms', 'https://github.com/carlos-santos/portfolio-website', 'https://carlos-santos-portfolio.netlify.app', 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=300&fit=crop', 2, '2025-09-14 17:19:23.939070', '2025-09-14 17:19:23.939070') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('E-commerce Frontend', 'Interface frontend moderna para e-commerce com carrinho de compras, filtros avançados, busca em tempo real e checkout responsivo. Desenvolvido com Vue.js e integração com API REST.', 'Vue.js, JavaScript, Vuex, Axios, Bootstrap, Stripe Elements', 'https://github.com/carlos-santos/ecommerce-frontend', 'https://ecommerce-frontend-demo.netlify.app', 'https://images.unsplash.com/photo-1556742111-a301076d9d18?w=400&h=300&fit=crop', 2, '2025-09-14 17:19:23.940743', '2025-09-14 17:19:23.940743') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Fitness Tracker App', 'Aplicativo móvel para acompanhamento de exercícios e dieta com funcionalidades como tracking de calorias, planos de treino personalizados e sincronização com dispositivos wearables.', 'React Native, Redux, Firebase, Chart.js, AsyncStorage', 'https://github.com/maria-oliveira/fitness-tracker', 'https://play.google.com/store/apps/details?id=com.fitness.tracker', 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop', 3, '2025-09-14 17:19:23.942216', '2025-09-14 17:19:23.942216') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.9ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Food Delivery App', 'Aplicativo de delivery de comida com geolocalização, pagamentos integrados, sistema de avaliações e tracking de pedidos em tempo real. Disponível para iOS e Android.', 'Flutter, Dart, Firebase, Google Maps API, Stripe, Push Notifications', 'https://github.com/maria-oliveira/food-delivery-app', 'https://apps.apple.com/app/food-delivery-demo/id123456789', 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop', 3, '2025-09-14 17:19:23.943645', '2025-09-14 17:19:23.943645') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Social Media App', 'Rede social móvel com funcionalidades de posts, stories, chat em tempo real e sistema de notificações push. Desenvolvido com React Native e backend Node.js.', 'React Native, Node.js, Socket.io, MongoDB, AWS S3, Push Notifications', 'https://github.com/maria-oliveira/social-media-app', 'https://play.google.com/store/apps/details?id=com.social.media', 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=400&h=300&fit=crop', 3, '2025-09-14 17:19:23.945530', '2025-09-14 17:19:23.945530') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.6ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('API Gateway Service', 'Gateway de API escalável desenvolvido em Node.js com funcionalidades de rate limiting, autenticação JWT, logging distribuído e load balancing. Suporta milhares de requisições por segundo.', 'Node.js, Express, Redis, Docker, Kubernetes, Prometheus, Grafana', 'https://github.com/joao-costa/api-gateway', 'https://api-gateway-demo.herokuapp.com/docs', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', 4, '2025-09-14 17:19:23.949146', '2025-09-14 17:19:23.949146') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Real-time Chat System', 'Sistema de chat em tempo real com salas privadas, grupos, compartilhamento de arquivos e notificações. Desenvolvido com WebSockets e arquitetura de microserviços.', 'Node.js, Socket.io, MongoDB, Redis, Docker, Nginx, JWT', 'https://github.com/joao-costa/realtime-chat', 'https://chat-demo.herokuapp.com', 'https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=400&h=300&fit=crop', 4, '2025-09-14 17:19:23.950950', '2025-09-14 17:19:23.950950') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (1.0ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Data Analytics Platform', 'Plataforma de análise de dados com dashboards interativos, processamento de big data e machine learning. Inclui ETL pipelines e visualizações em tempo real.', 'Python, FastAPI, Pandas, NumPy, PostgreSQL, Apache Kafka, Docker', 'https://github.com/joao-costa/data-analytics-platform', 'https://analytics-demo.herokuapp.com', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop', 4, '2025-09-14 17:19:23.952494', '2025-09-14 17:19:23.952494') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Kubernetes Cluster Setup', 'Infraestrutura completa de Kubernetes com autoscaling, monitoring e CI/CD pipelines. Inclui configuração de ingress, secrets management e backup automatizado.', 'Kubernetes, Docker, Helm, Prometheus, Grafana, Jenkins, AWS EKS', 'https://github.com/fernanda-lima/k8s-cluster-setup', 'https://k8s-demo.aws.amazon.com', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop', 5, '2025-09-14 17:19:23.954467', '2025-09-14 17:19:23.954467') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Infrastructure as Code', 'Repositório de infraestrutura como código usando Terraform para provisionamento automatizado de recursos AWS. Inclui módulos reutilizáveis e documentação completa.', 'Terraform, AWS, CloudFormation, Ansible, GitLab CI, Terragrunt', 'https://github.com/fernanda-lima/terraform-aws-infrastructure', 'https://infrastructure-docs.netlify.app', 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop', 5, '2025-09-14 17:19:23.955945', '2025-09-14 17:19:23.955945') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mProject Create (0.5ms)[0m  [1m[32mINSERT INTO "projects" ("title", "description", "technologies", "github_url", "live_url", "image", "user_id", "created_at", "updated_at") VALUES ('Monitoring Dashboard', 'Dashboard de monitoramento completo com métricas de aplicações, infraestrutura e logs. Inclui alertas automáticos e visualizações customizáveis.', 'Grafana, Prometheus, ELK Stack, Docker, AWS CloudWatch, Slack Integration', 'https://github.com/fernanda-lima/monitoring-dashboard', 'https://monitoring-demo.grafana.net', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop', 5, '2025-09-14 17:19:23.958100', '2025-09-14 17:19:23.958100') RETURNING "id" /*application='PortfolioManager'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PortfolioManager'*/[0m
+  [1m[36mUser Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='PortfolioManager'*/[0m
+  [1m[36mSkill Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "skills" /*application='PortfolioManager'*/[0m
+  [1m[36mExperience Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "experiences" /*application='PortfolioManager'*/[0m
+  [1m[36mProject Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "projects" /*application='PortfolioManager'*/[0m
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:19:36 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mProject Load (0.3ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4) /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" LIMIT 4 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:124
+  Rendered home/index.html.erb within layouts/application (Duration: 42.8ms | GC: 1.1ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 43.7ms | GC: 1.1ms)
+Completed 200 OK in 48ms (Views: 42.9ms | ActiveRecord: 1.0ms (5 queries, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/users/1" for 127.0.0.1 at 2025-09-14 14:19:49 -0300
+Processing by UsersController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/controllers/users_controller.rb:50:in `set_user'
+  Rendering layout layouts/application.html.erb
+  Rendering users/show.html.erb within layouts/application
+  [1m[36mProject Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" WHERE "projects"."user_id" = 1 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:35
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 1 ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:37
+  [1m[36mSkill Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "skills" WHERE "skills"."user_id" = 1 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:81
+  [1m[36mSkill Load (0.1ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 1 ORDER BY "skills"."level" DESC /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:86
+  [1m[36mExperience Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "experiences" WHERE "experiences"."user_id" = 1 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:106
+  [1m[36mExperience Load (0.1ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 1 ORDER BY "experiences"."start_date" DESC /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:111
+  Rendered users/show.html.erb within layouts/application (Duration: 28.0ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 31.5ms | GC: 0.0ms)
+Completed 200 OK in 87ms (Views: 32.3ms | ActiveRecord: 1.5ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:19:58 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4) /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" LIMIT 4 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:124
+  Rendered home/index.html.erb within layouts/application (Duration: 10.0ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 1.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.6ms | GC: 0.4ms)
+Completed 200 OK in 19ms (Views: 12.5ms | ActiveRecord: 0.4ms (5 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/projects" for 127.0.0.1 at 2025-09-14 14:20:01 -0300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:11
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4, 3, 2, 1) /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  Rendered projects/index.html.erb within layouts/application (Duration: 13.6ms | GC: 0.3ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.7ms | GC: 0.3ms)
+Completed 200 OK in 22ms (Views: 15.3ms | ActiveRecord: 0.2ms (3 queries, 0 cached) | GC: 0.8ms)
+
+
+Started GET "/projects" for 127.0.0.1 at 2025-09-14 14:20:19 -0300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:11
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4, 3, 2, 1) /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  Rendered projects/index.html.erb within layouts/application (Duration: 11.9ms | GC: 0.3ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.6ms | GC: 0.3ms)
+Completed 200 OK in 20ms (Views: 15.1ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:20:20 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4) /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" LIMIT 4 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:124
+  Rendered home/index.html.erb within layouts/application (Duration: 7.7ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 8.4ms | ActiveRecord: 0.3ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/projects" for 127.0.0.1 at 2025-09-14 14:20:31 -0300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:11
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4, 3, 2, 1) /*action='index',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:13
+  Rendered projects/index.html.erb within layouts/application (Duration: 6.0ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.6ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 9.1ms | ActiveRecord: 0.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/projects/9" for 127.0.0.1 at 2025-09-14 14:20:34 -0300
+Processing by ProjectsController#show as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 9 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:49:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:17
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" WHERE "projects"."user_id" = 3 AND "projects"."id" != 9 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:94
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 3 AND "projects"."id" != 9 LIMIT 3 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:95
+  Rendered projects/show.html.erb within layouts/application (Duration: 26.9ms | GC: 10.5ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 28.0ms | GC: 10.5ms)
+Completed 200 OK in 35ms (Views: 28.1ms | ActiveRecord: 0.3ms (4 queries, 0 cached) | GC: 10.5ms)
+
+
+Started GET "/favicon.ico" for 127.0.0.1 at 2025-09-14 14:20:36 -0300
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for 127.0.0.1 at 2025-09-14 14:20:38 -0300
+Processing by HomeController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering home/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:62
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN (5, 4) /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:72
+  [1m[36mUser Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" LIMIT 1 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:115
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" LIMIT 4 /*action='index',application='PortfolioManager',controller='home'*/[0m
+  ↳ app/views/home/index.html.erb:124
+  Rendered home/index.html.erb within layouts/application (Duration: 4.9ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 6.2ms | ActiveRecord: 0.4ms (5 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/projects/12" for 127.0.0.1 at 2025-09-14 14:20:40 -0300
+Processing by ProjectsController#show as HTML
+  Parameters: {"id"=>"12"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 12 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:49:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 4 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:17
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" WHERE "projects"."user_id" = 4 AND "projects"."id" != 12 LIMIT 1 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:94
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 4 AND "projects"."id" != 12 LIMIT 3 /*action='show',application='PortfolioManager',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:95
+  Rendered projects/show.html.erb within layouts/application (Duration: 5.3ms | GC: 0.0ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.0ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 6.0ms | ActiveRecord: 0.3ms (4 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/users/4" for 127.0.0.1 at 2025-09-14 14:20:49 -0300
+Processing by UsersController#show as HTML
+  Parameters: {"id"=>"4"}
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 4 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/controllers/users_controller.rb:50:in `set_user'
+  Rendering layout layouts/application.html.erb
+  Rendering users/show.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" WHERE "projects"."user_id" = 4 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:35
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."user_id" = 4 ORDER BY "projects"."created_at" DESC LIMIT 6 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:37
+  [1m[36mSkill Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "skills" WHERE "skills"."user_id" = 4 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:81
+  [1m[36mSkill Load (0.1ms)[0m  [1m[34mSELECT "skills".* FROM "skills" WHERE "skills"."user_id" = 4 ORDER BY "skills"."level" DESC /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:86
+  [1m[36mExperience Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "experiences" WHERE "experiences"."user_id" = 4 LIMIT 1 /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:106
+  [1m[36mExperience Load (0.0ms)[0m  [1m[34mSELECT "experiences".* FROM "experiences" WHERE "experiences"."user_id" = 4 ORDER BY "experiences"."start_date" DESC /*action='show',application='PortfolioManager',controller='users'*/[0m
+  ↳ app/views/users/show.html.erb:111
+  Rendered users/show.html.erb within layouts/application (Duration: 9.7ms | GC: 0.7ms)
+  Rendered layouts/_navigation.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layouts/_messages.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layouts/_footer.html.erb (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.7ms | GC: 0.7ms)
+Completed 200 OK in 19ms (Views: 10.6ms | ActiveRecord: 0.4ms (7 queries, 0 cached) | GC: 0.8ms)
+
+
