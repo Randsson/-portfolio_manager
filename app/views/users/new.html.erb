@@ -7,7 +7,7 @@
           <p class="text-muted">Junte-se à nossa comunidade de desenvolvedores</p>
         </div>
         <div class="card-body">
-          <%= form_with model: @user, local: true, class: "needs-validation", novalidate: true, multipart: true do |form| %>
+          <%= form_with model: @user, url: signup_path, local: true, class: "needs-validation", novalidate: true, multipart: true do |form| %>
             <% if @user.errors.any? %>
               <div class="alert alert-danger">
                 <h6>Por favor, corrija os seguintes erros:</h6>
